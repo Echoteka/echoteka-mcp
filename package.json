@@ -1,6 +1,6 @@
 {
   "name": "echoteka-mcp",
-  "version": "0.1.0",
+  "version": "0.5.1",
   "description": "Echoteka MCP: AI audio mastering for assistants. Analyze loudness, clean AI-generator artifacts, master tracks to streaming targets. stdio bridge to the hosted server https://echoteka.ai/mcp",
   "bin": {
     "echoteka-mcp": "bin/echoteka-mcp.js"

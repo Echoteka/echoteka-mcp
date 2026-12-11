@@ -78,6 +78,24 @@ url = "https://echoteka.ai/mcp"
 }
 ```
 
+### Download
+
+Every version is published as a GitHub release with source archives:
+https://github.com/Echoteka/echoteka-mcp/releases/latest
+
+To run the bridge straight from this repository, without cloning it:
+
+```json
+{
+  "mcpServers": {
+    "echoteka": {
+      "command": "npx",
+      "args": ["-y", "github:Echoteka/echoteka-mcp"]
+    }
+  }
+}
+```
+
 ### Using your account's masters
 
 The anonymous endpoint is enough to try everything. To use the masters of your own Echoteka account, connect to the sign-in endpoint instead. The client opens an Echoteka page in your browser, you sign in and press Allow, and the assistant receives a token limited to mastering. It never sees your password.
@@ -87,7 +105,7 @@ The anonymous endpoint is enough to try everything. To use the masters of your o
 
 ## Tools
 
-The live `tools/list` response of `https://echoteka.ai/mcp` (checked 21 November 2026) contains nine tools:
+The live `tools/list` response of `https://echoteka.ai/mcp` (checked 11 December 2026) contains nine tools:
 
 | Tool | What it does | Cost |
 |---|---|---|
