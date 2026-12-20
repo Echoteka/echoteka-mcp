@@ -106,7 +106,7 @@ The anonymous endpoint is enough to try everything. To use the masters of your o
 
 ## Tools
 
-The live `tools/list` response of `https://echoteka.ai/mcp` (checked 11 December 2026) contains nine tools:
+The live `tools/list` response of `https://echoteka.ai/mcp` (checked 20 December 2026) contains 21 tools. Nine of them handle audio:
 
 | Tool | What it does | Cost |
 |---|---|---|
@@ -119,6 +119,25 @@ The live `tools/list` response of `https://echoteka.ai/mcp` (checked 11 December
 | `master_track` | Renders one track, drawing a credit when the account has a balance and the free allowance otherwise. `dry_run` shows the planned charge first. | free daily master, then credits |
 | `batch_master` | Runs up to 10 tracks with the same settings; album mode keeps the loudness balance between them. | one free run or a credit per track |
 | `get_job` | Status, progress and result metrics. A finished master gets a signed download link valid for about an hour. | free |
+
+Twelve more tools cover short video (clips from a long video you already have, or a video made from a topic) and task planning. They share the same credit model: every step is free except the build.
+
+| Tool | What it does | Cost |
+|---|---|---|
+| `video_cuts_create` | Starts a free analysis of a long video (up to 60 minutes) given as a direct https link to a file. Needs `rights_ack=true`; `dry_run` shows limits first. Returns a `draft_id`. | free |
+| `video_cuts_status` | Polls the analysis of a `draft_id` until it is ready or failed. | free |
+| `video_cuts_moments` | Lists the strongest moments found, with start, end, title and a 0-100 Potential score, and the build price. | free |
+| `video_cuts_build` | Builds vertical captioned clips from the chosen moments and returns a `job_id`. `dry_run` shows the price first. | credits, once per build |
+| `video_cuts_result` | Progress and result of a clip build: signed download links, covers, titles, descriptions and hashtags. | free |
+| `video_turnkey_ideas` | Short-video ideas with hooks from a topic; opens a project. | free |
+| `video_turnkey_create` | Writes a scene-by-scene script for the chosen idea; optional brief fields (goal, audience, tone, length, platforms, quality). | free |
+| `video_turnkey_status` | Project step, price, blockers and build progress. | free |
+| `video_turnkey_quote` | Exact credit price, balance and problems to fix before the build. | free |
+| `video_turnkey_build` | Builds the video. Needs `max_tokens` (a spending cap) and the person's own consent; a repeat call never charges twice. | credits, once |
+| `video_turnkey_result` | Build progress and, when done, signed links to the files plus publishing texts per platform. | free |
+| `plan_task` | Turns a task described in plain words into an ordered plan of these tools. Runs nothing. | free |
+
+Choosing between them: `get_job` polls audio jobs only; `video_cuts_status` and `video_cuts_result` follow a long-video draft; `video_turnkey_status` and `video_turnkey_result` follow a from-scratch video project.
 
 Typical flow: `check_limits` → `analyze_track` → `clean_ai_trace` (optional, for AI-generated tracks) → `preview_styles` → `master_track` → poll `get_job`.
 
